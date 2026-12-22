@@ -67,7 +67,7 @@ function criarNeve() {
         const floco = document.createElement("div");
 
         floco.className = "snowflake";
-        floco.textContent = Math.random() > 0.10 ? "❄" : "•";
+        floco.textContent = Math.random() > 0.5 ? "❄" : "•";
 
         const tamanho = Math.random() * 10 + 5;
         const duracao = Math.random() * 10 + 8;
@@ -253,7 +253,11 @@ window.addEventListener("load", () => {
     document.body.classList.add("loaded");
 });
 
-fetch("contador.php")
+// CONTADOR DE VISITAS
+fetch("contador.php", { cache: "no-store" })
     .then(r => r.ok ? r.text() : Promise.reject())
-    .then(total => document.getElementById("visitas").textContent = total)
+    .then(total => {
+        if (!/^\d+$/.test(total.trim())) throw new Error("resposta inválida");
+        document.getElementById("visitas").textContent = total.trim();
+    })
     .catch(() => document.getElementById("visitas").textContent = "indisponível");
