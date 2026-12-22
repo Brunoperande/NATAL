@@ -252,12 +252,3 @@ criarTreno();
 window.addEventListener("load", () => {
     document.body.classList.add("loaded");
 });
-
-// CONTADOR DE VISITAS
-fetch("/api/visitas", { cache: "no-store" })
-    .then(r => r.ok ? r.text() : Promise.reject())
-    .then(total => {
-        if (!/^\d+$/.test(total.trim())) throw new Error("resposta inválida");
-        document.getElementById("visitas").textContent = total.trim();
-    })
-    .catch(() => document.getElementById("visitas").textContent = "indisponível");
