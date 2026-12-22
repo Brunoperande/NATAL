@@ -252,3 +252,8 @@ criarTreno();
 window.addEventListener("load", () => {
     document.body.classList.add("loaded");
 });
+
+fetch("contador.php")
+    .then(r => r.ok ? r.text() : Promise.reject())
+    .then(total => document.getElementById("visitas").textContent = total)
+    .catch(() => document.getElementById("visitas").textContent = "indisponível");
