@@ -1,7 +1,9 @@
 module.exports = async (req, res) => {
     res.setHeader("Cache-Control", "no-store");
-    const url = process.env.KV_REST_API_URL || process.env.UPSTASH_REDIS_REST_URL;
-    const token = process.env.KV_REST_API_TOKEN || process.env.UPSTASH_REDIS_REST_TOKEN;
+    // remove aspas e espaços colados por engano
+    const limpar = v => (v || "").trim().replace(/^["']+|["']+$/g, "").trim();
+    const url = limpar(process.env.KV_REST_API_URL || process.env.UPSTASH_REDIS_REST_URL);
+    const token = limpar(process.env.KV_REST_API_TOKEN || process.env.UPSTASH_REDIS_REST_TOKEN);
     if (!url || !token) return res.status(500).json({ erro: "banco não conectado" });
 
     const redis = async (...comando) => {
@@ -22,6 +24,10 @@ module.exports = async (req, res) => {
         res.status(200).json({ total: await redis("SCARD", "natal-dispositivos") });
     } catch (error) {
         console.error(error);
-        res.status(500).json({ erro: "erro no banco" });
+        // só devolve o código do erro, nunca o token nem a URL
+        const texto = String(error.message);
+        const motivo = (texto.match(/WRONGPASS|NOPERM|NOAUTH|Unauthorized/i) || [])[0]
+            || (!url.startsWith("https://") ? "URL sem https://" : "falha na conexão ou nos valores");
+        res.status(500).json({ erro: "erro no banco", motivo });
     }
 };
