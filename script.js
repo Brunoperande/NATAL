@@ -252,3 +252,21 @@ criarTreno();
 window.addEventListener("load", () => {
     document.body.classList.add("loaded");
 });
+
+// CONTADOR DE APARELHOS (cada um conta uma vez)
+function idDoAparelho() {
+    const novo = Date.now().toString(36) + "-" + Math.random().toString(36).slice(2, 12);
+    try {
+        const salvo = localStorage.getItem("natal-id");
+        if (salvo) return salvo;
+        localStorage.setItem("natal-id", novo);
+        return novo;
+    } catch (error) {
+        return ""; // sem armazenamento: só mostra o total
+    }
+}
+
+fetch("/api/visitas?id=" + idDoAparelho(), { cache: "no-store" })
+    .then(r => r.ok ? r.json() : Promise.reject())
+    .then(dados => document.getElementById("visitas").textContent = dados.total)
+    .catch(() => document.getElementById("visitas").textContent = "indisponível");
