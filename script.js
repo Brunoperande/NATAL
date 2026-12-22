@@ -1,135 +1,92 @@
 
 const intro = document.getElementById("intro");
-const card = document.getElementById("card");
+const page = document.getElementById("page");
 const openBtn = document.getElementById("openBtn");
 
 const musica = document.getElementById("musica");
 const musicBtn = document.getElementById("musicBtn");
 const musicIcon = document.getElementById("musicIcon");
-const musicLabel = document.getElementById("musicLabel");
-const musicStatus = document.getElementById("musicStatus");
+const musicText = document.getElementById("musicText");
 
-const snow = document.getElementById("snow");
-const decorations = document.getElementById("decorations");
+let musicaTocando = false;
 
-let aberto = false;
-
-// MÚSICA
-
-async function tocarMusica() {
-  try {
-    await musica.play();
-
-    musicIcon.textContent = "♫";
-    musicLabel.textContent = "Música ligada";
-    musicStatus.textContent = "♫ Música tocando";
-  } catch (error) {
-    musicStatus.textContent = "Toque em abrir para iniciar a música.";
-  }
-}
-
-function atualizarMusica() {
-  if (musica.paused) {
-    musicIcon.textContent = "▶";
-    musicLabel.textContent = "Tocar música";
-  } else {
-    musicIcon.textContent = "♫";
-    musicLabel.textContent = "Música ligada";
-  }
-}
-
-// Tenta reprodução automática
-tocarMusica();
-
-// Abrir cartão
+// ABRIR CARTÃO
 openBtn.addEventListener("click", async () => {
-  if (aberto) return;
+    intro.classList.add("hide");
+    page.classList.add("show");
 
-  aberto = true;
+    musica.volume = 0.5;
 
-  intro.classList.add("hide");
-  card.classList.add("show");
-
-  if (musica.paused) {
-    await tocarMusica();
-  }
+    try {
+        await musica.play();
+        atualizarBotaoMusica(true);
+    } catch (error) {
+        atualizarBotaoMusica(false);
+    }
 });
 
-// Controle de música
+// ATUALIZAR BOTÃO DA MÚSICA
+function atualizarBotaoMusica(tocando) {
+    musicaTocando = tocando;
+
+    if (tocando) {
+        musicIcon.textContent = "♫";
+        musicText.textContent = "Pausar música";
+        musicBtn.setAttribute("aria-label", "Pausar música");
+    } else {
+        musicIcon.textContent = "♪";
+        musicText.textContent = "Tocar música";
+        musicBtn.setAttribute("aria-label", "Tocar música");
+    }
+}
+
+// PLAY / PAUSE
 musicBtn.addEventListener("click", async () => {
-  if (musica.paused) {
-    await tocarMusica();
-  } else {
-    musica.pause();
-    musicStatus.textContent = "Música pausada";
-  }
-
-  atualizarMusica();
+    if (musicaTocando) {
+        musica.pause();
+        atualizarBotaoMusica(false);
+    } else {
+        try {
+            await musica.play();
+            atualizarBotaoMusica(true);
+        } catch (error) {
+            console.log("Não foi possível iniciar a música.");
+        }
+    }
 });
 
-musica.addEventListener("play", atualizarMusica);
-musica.addEventListener("pause", atualizarMusica);
+// SINCRONIZAR CONTROLES
+musica.addEventListener("play", () => atualizarBotaoMusica(true));
+musica.addEventListener("pause", () => atualizarBotaoMusica(false));
 
-// NEVE
-
+// CRIAR NEVE
 function criarNeve() {
-  if (snow.childElementCount >= 50) return;
+    const snow = document.getElementById("snow");
+    const quantidade = window.innerWidth < 600 ? 35 : 75;
 
-  const floco = document.createElement("span");
+    for (let i = 0; i < quantidade; i++) {
+        const floco = document.createElement("div");
 
-  floco.className = "snowflake";
-  floco.textContent = Math.random() > 0.5 ? "❄" : "❅";
+        floco.className = "snowflake";
+        floco.textContent = Math.random() > 0.5 ? "❄" : "•";
 
-  floco.style.left = Math.random() * 100 + "vw";
-  floco.style.fontSize = (Math.random() * 12 + 8) + "px";
-  floco.style.animationDuration = (Math.random() * 5 + 6) + "s";
+        const tamanho = Math.random() * 10 + 5;
+        const duracao = Math.random() * 10 + 8;
 
-  snow.appendChild(floco);
+        floco.style.left = Math.random() * 100 + "%";
+        floco.style.fontSize = tamanho + "px";
+        floco.style.animationDuration = duracao + "s";
+        floco.style.animationDelay = -Math.random() * duracao + "s";
+        floco.style.opacity = Math.random() * 0.7 + 0.2;
 
-  setTimeout(() => floco.remove(), 12000);
-}
-
-// RENAS
-
-function criarRena() {
-  if (decorations.querySelectorAll(".reindeer").length >= 2) return;
-
-  const rena = document.createElement("div");
-
-  rena.className = "reindeer";
-  rena.textContent = "🦌 🛷";
-
-  rena.style.top = (8 + Math.random() * 55) + "vh";
-  rena.style.animationDuration = (12 + Math.random() * 5) + "s";
-
-  decorations.appendChild(rena);
-
-  rena.addEventListener("animationend", () => rena.remove());
-}
-
-// BONECOS DE NEVE
-
-function criarBoneco() {
-  if (decorations.querySelectorAll(".snowman").length >= 5) return;
-
-  const boneco = document.createElement("div");
-
-  boneco.className = "snowman";
-  boneco.textContent = Math.random() > 0.5 ? "⛄" : "☃️";
-
-  boneco.style.left = Math.random() * 95 + "vw";
-  boneco.style.animationDuration = (13 + Math.random() * 8) + "s";
-
-  decorations.appendChild(boneco);
-
-  boneco.addEventListener("animationend", () => boneco.remove());
+        snow.appendChild(floco);
+    }
 }
 
 // INICIAR EFEITOS
+criarNeve();
 
-criarRena();
-criarBoneco();
-
-setInterval(criarNeve, 250);
-setInterval(criarRena, 8000);
-setInterval(criarBoneco, 5000);
+// ANIMAÇÃO DE ENTRADA
+window.addEventListener("load", () => {
+    document.body.classList.add("loaded");
+});
