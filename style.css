@@ -233,8 +233,8 @@ body {
     border: 1px solid rgba(217, 179, 107, .45);
     border-radius: 8px;
     background:
-        radial-gradient(circle at top, rgba(28, 83, 61, .7), transparent 55%),
-        linear-gradient(145deg, #10382b, #09251d);
+        radial-gradient(circle at top, rgba(28, 83, 61, 0.425), transparent 55%),
+        linear-gradient(145deg, #10382b91, #09251dab);
     box-shadow: 0 30px 100px rgba(0, 0, 0, .3);
 }
 
@@ -453,7 +453,7 @@ body {
 
 .music-control:hover {
     transform: translateY(-4px);
-    background: #1b503e;
+    background: #1b503e96;
 }
 
 #musicIcon {
