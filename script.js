@@ -22,7 +22,6 @@ openBtn.addEventListener("click", async () => {
     } catch (error) {
         atualizarBotaoMusica(false);
     }
-    alert("🎄 Feliz Natal! 🎄\n\nClique no botão de música para ouvir a canção natalina.");
 });
 
 // ATUALIZAR BOTÃO DA MÚSICA
