@@ -254,7 +254,7 @@ window.addEventListener("load", () => {
 });
 
 // CONTADOR DE VISITAS
-fetch("contador.php", { cache: "no-store" })
+fetch("/api/visitas", { cache: "no-store" })
     .then(r => r.ok ? r.text() : Promise.reject())
     .then(total => {
         if (!/^\d+$/.test(total.trim())) throw new Error("resposta inválida");
