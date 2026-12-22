@@ -2,42 +2,44 @@
 const intro = document.getElementById("intro");
 const card = document.getElementById("card");
 const openBtn = document.getElementById("openBtn");
+
 const musica = document.getElementById("musica");
 const musicBtn = document.getElementById("musicBtn");
+const musicIcon = document.getElementById("musicIcon");
+const musicLabel = document.getElementById("musicLabel");
 const musicStatus = document.getElementById("musicStatus");
+
 const snow = document.getElementById("snow");
+const decorations = document.getElementById("decorations");
 
 let aberto = false;
 
-// Tentar tocar automaticamente ao entrar
-async function iniciarMusica() {
+// MÚSICA
+
+async function tocarMusica() {
   try {
     await musica.play();
-    musicStatus.textContent = "🎵 Música tocando!";
-    musicBtn.textContent = "🔊 Pausar música";
-  } catch (erro) {
-    musicStatus.textContent = "🎵 Toque na tela para iniciar a música.";
+
+    musicIcon.textContent = "♫";
+    musicLabel.textContent = "Música ligada";
+    musicStatus.textContent = "♫ Música tocando";
+  } catch (error) {
+    musicStatus.textContent = "Toque em abrir para iniciar a música.";
   }
-  alert("Bem-vindo(a) ao meu cartão de Natal! 🎄\n\nClique no botão 'Abrir Cartão' para ver a surpresa e ouvir a música natalina. Aproveite a magia do Natal! ✨");
 }
 
-iniciarMusica();
-
-// Iniciar música após interação do visitante
-async function primeiraInteracao() {
+function atualizarMusica() {
   if (musica.paused) {
-    try {
-      await musica.play();
-      musicStatus.textContent = "🎵 Música tocando!";
-      musicBtn.textContent = "🔊 Pausar música";
-    } catch (erro) {
-      musicStatus.textContent = "Não foi possível iniciar a música.";
-    }
+    musicIcon.textContent = "▶";
+    musicLabel.textContent = "Tocar música";
+  } else {
+    musicIcon.textContent = "♫";
+    musicLabel.textContent = "Música ligada";
   }
 }
 
-document.addEventListener("click", primeiraInteracao, { once: true });
-document.addEventListener("touchstart", primeiraInteracao, { once: true });
+// Tenta reprodução automática
+tocarMusica();
 
 // Abrir cartão
 openBtn.addEventListener("click", async () => {
@@ -49,40 +51,85 @@ openBtn.addEventListener("click", async () => {
   card.classList.add("show");
 
   if (musica.paused) {
-    await primeiraInteracao();
+    await tocarMusica();
   }
 });
 
-// Botão de música
+// Controle de música
 musicBtn.addEventListener("click", async () => {
   if (musica.paused) {
-    try {
-      await musica.play();
-      musicBtn.textContent = "🔊 Pausar música";
-    } catch (erro) {
-      musicStatus.textContent = "Não foi possível tocar a música.";
-    }
+    await tocarMusica();
   } else {
     musica.pause();
-    musicBtn.textContent = "🔇 Tocar música";
+    musicStatus.textContent = "Música pausada";
   }
+
+  atualizarMusica();
 });
 
-// Neve
-function createSnow() {
-  if (snow.childElementCount >= 45) return;
+musica.addEventListener("play", atualizarMusica);
+musica.addEventListener("pause", atualizarMusica);
 
-  const flake = document.createElement("span");
+// NEVE
 
-  flake.className = "snowflake";
-  flake.textContent = Math.random() > 0.35   ? "❄" : "❅";
-  flake.style.left = Math.random() * 100 + "vw";
-  flake.style.fontSize = (Math.random() * 12 + 9) + "px";
-  flake.style.animationDuration = (Math.random() * 5 + 6) + "s";
+function criarNeve() {
+  if (snow.childElementCount >= 50) return;
 
-  snow.appendChild(flake);
+  const floco = document.createElement("span");
 
-  setTimeout(() => flake.remove(), 12000);
+  floco.className = "snowflake";
+  floco.textContent = Math.random() > 0.5 ? "❄" : "❅";
+
+  floco.style.left = Math.random() * 100 + "vw";
+  floco.style.fontSize = (Math.random() * 12 + 8) + "px";
+  floco.style.animationDuration = (Math.random() * 5 + 6) + "s";
+
+  snow.appendChild(floco);
+
+  setTimeout(() => floco.remove(), 12000);
 }
 
-setInterval(createSnow, 250);
+// RENAS
+
+function criarRena() {
+  if (decorations.querySelectorAll(".reindeer").length >= 2) return;
+
+  const rena = document.createElement("div");
+
+  rena.className = "reindeer";
+  rena.textContent = "🦌 🛷";
+
+  rena.style.top = (8 + Math.random() * 55) + "vh";
+  rena.style.animationDuration = (12 + Math.random() * 5) + "s";
+
+  decorations.appendChild(rena);
+
+  rena.addEventListener("animationend", () => rena.remove());
+}
+
+// BONECOS DE NEVE
+
+function criarBoneco() {
+  if (decorations.querySelectorAll(".snowman").length >= 5) return;
+
+  const boneco = document.createElement("div");
+
+  boneco.className = "snowman";
+  boneco.textContent = Math.random() > 0.5 ? "⛄" : "☃️";
+
+  boneco.style.left = Math.random() * 95 + "vw";
+  boneco.style.animationDuration = (13 + Math.random() * 8) + "s";
+
+  decorations.appendChild(boneco);
+
+  boneco.addEventListener("animationend", () => boneco.remove());
+}
+
+// INICIAR EFEITOS
+
+criarRena();
+criarBoneco();
+
+setInterval(criarNeve, 250);
+setInterval(criarRena, 8000);
+setInterval(criarBoneco, 5000);

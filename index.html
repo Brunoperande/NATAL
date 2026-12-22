@@ -2,54 +2,200 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#061c17">
-  <title>Feliz Natal 🎄</title>
-  <link rel="stylesheet" href="style.css">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#061c17">
+    <title>Feliz Natal 🎄</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
-  <div id="snow"></div>
-
-  <audio id="musica" src="natal.mp3" loop preload="auto"></audio>
-
-  <div class="intro" id="intro">
-    <h1>🎄 Feliz Natal 🎄</h1>
-    <p>Você recebeu uma surpresa especial...</p>
-    <button id="openBtn">🎁 Abrir meu cartão</button>
-    <small id="musicStatus">🎵 Preparando música...</small>
-  </div>
-
-  <main class="card" id="card">
-    <div class="content">
-      <div class="lights">✨ 🔴 ✨ 🟡 ✨ 🔴 ✨</div>
-
-      <div class="tree">🎄</div>
-
-      <h2>Feliz Natal!</h2>
-
-      <p class="message">
-        Que a magia do Natal ilumine seu caminho,
-        encha seu coração de amor e sua vida de
-        alegria, paz e esperança.
-        <br><br>
-        Que nunca faltem motivos para sorrir,
-        sonhos para realizar e pessoas especiais
-        para compartilhar momentos inesquecíveis.
-      </p>
-
-      <div class="gifts">🎁 🎁 🎁</div>
-
-      <p class="from">Com carinho, boas festas! ❤️</p>
-
-      <footer>Que seu Natal seja mágico e cheio de luz.</footer>
-
-      <button id="musicBtn" class="music-btn">🔊 Pausar música</button> 
-      <footer>Criado por: Bruno Perandré Nunes Dos Santos | Instagram: <a href="https://www.instagram.com/brunoperandrenuness/" target="_blank" id="insta">brunoperandrenuness</a></footer>
+    <!-- Fundo -->
+    <div class="background-effects">
+        <div class="glow glow-one"></div>
+        <div class="glow glow-two"></div>
+        <div class="glow glow-three"></div>
     </div>
-  </main>
 
-  <script src="script.js"></script>
+    <!-- Neve -->
+    <div id="snow"></div>
+
+    <!-- Decoração -->
+    <div id="decorations">
+
+        <!-- Boneco de neve esquerdo -->
+        <div class="snowman snowman-left">
+            <div class="hat"></div>
+            <div class="head">
+                <div class="eye left"></div>
+                <div class="eye right"></div>
+                <div class="nose"></div>
+                <div class="mouth"></div>
+            </div>
+            <div class="scarf"></div>
+            <div class="body">
+                <div class="buttons"></div>
+                <div class="buttons"></div>
+                <div class="buttons"></div>
+            </div>
+            <div class="arm arm-left"></div>
+            <div class="arm arm-right"></div>
+        </div>
+
+        <!-- Boneco de neve direito -->
+        <div class="snowman snowman-right">
+            <div class="hat"></div>
+            <div class="head">
+                <div class="eye left"></div>
+                <div class="eye right"></div>
+                <div class="nose"></div>
+                <div class="mouth"></div>
+            </div>
+            <div class="scarf"></div>
+            <div class="body">
+                <div class="buttons"></div>
+                <div class="buttons"></div>
+                <div class="buttons"></div>
+            </div>
+            <div class="arm arm-left"></div>
+            <div class="arm arm-right"></div>
+        </div>
+
+        <!-- Renas e trenó -->
+        <div class="santa-flight">
+            <div class="reindeer-group">
+                <div class="reindeer">🦌</div>
+                <div class="reindeer">🦌</div>
+                <div class="reindeer">🦌</div>
+            </div>
+
+            <div class="sleigh">
+                <div class="santa">🎅</div>
+                <div class="gifts">🎁 🎁</div>
+                <div class="sleigh-base"></div>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- Tela inicial -->
+    <section class="intro" id="intro">
+        <div class="intro-content">
+            <div class="intro-star">✦</div>
+            <p class="intro-subtitle">UMA MENSAGEM ESPECIAL</p>
+            <h1>Feliz Natal!</h1>
+            <p class="intro-text">
+                A magia do Natal está chegando...
+            </p>
+            <button id="openBtn">
+                <span>🎄</span> Abrir mensagem
+            </button>
+            <div class="intro-footer">Feito com carinho ❤️</div>
+        </div>
+    </section>
+
+    <!-- Conteúdo principal -->
+    <main class="page" id="page">
+
+        <header class="topbar">
+            <div class="brand">
+                <span class="brand-icon">✦</span>
+                NATAL ESPECIAL
+            </div>
+            <div class="topbar-decoration">❄</div>
+        </header>
+
+        <section class="hero-card">
+
+            <div class="card-lights">
+                <span></span>
+                <span></span>
+                <span></span>
+                <span></span>
+                <span></span>
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+
+            <div class="hero-decoration">✧</div>
+
+            <div class="christmas-icon">
+                <div class="tree-star">★</div>
+                <div class="tree">🎄</div>
+                <div class="tree-shadow"></div>
+            </div>
+
+            <p class="eyebrow">UMA ÉPOCA DE AMOR E ESPERANÇA</p>
+
+            <h1>Feliz <span>Natal!</span></h1>
+
+            <div class="gold-line">
+                <span>✦</span>
+            </div>
+
+            <div class="message">
+                <p>
+                    Que a magia do Natal ilumine seu caminho,
+                    encha seu coração de amor e sua vida de
+                    alegria, paz e esperança.
+                </p>
+
+                <p>
+                    Que nunca faltem motivos para sorrir,
+                    sonhos para realizar e pessoas especiais
+                    para compartilhar momentos inesquecíveis.
+                </p>
+            </div>
+
+            <div class="gifts-decoration">
+                <div>🎁</div>
+                <div>🎄</div>
+                <div>🎁</div>
+            </div>
+
+            <div class="closing">
+                Com carinho, boas festas!
+                <span>❤️</span>
+            </div>
+
+            <div class="card-bottom">
+                <span>PAZ</span>
+                <i>✦</i>
+                <span>AMOR</span>
+                <i>✦</i>
+                <span>ESPERANÇA</span>
+            </div>
+
+        </section>
+
+        <footer class="footer">
+            <p>Desenvolvido com ❤️ por</p>
+            <a href="https://www.instagram.com/brunoperandrenuness/"
+               target="_blank"
+               rel="noopener noreferrer">
+                Bruno Perandré Nunes Dos Santos
+                <span>@brunoperandrenuness</span>
+            </a>
+            <p class="copyright">© 2026 · Todos os direitos reservados</p>
+        </footer>
+
+    </main>
+
+    <!-- Controle de música -->
+    <button class="music-control" id="musicBtn" aria-label="Tocar música">
+        <span id="musicIcon">♫</span>
+        <span id="musicText">Tocar música</span>
+    </button>
+
+    <audio id="musica" src="natal.mp3" loop preload="auto"></audio>
+
+    <script src="script.js"></script>
 </body>
 </html>
+  
