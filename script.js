@@ -280,3 +280,44 @@ window.addEventListener("load", () => {
 `;
     document.head.appendChild(css);
 })();
+
+// CONTAGEM REGRESSIVA
+(function () {
+    const natal = new Date("2026-12-25T00:00:00-03:00"); // meia-noite de Brasília
+    const teste = location.search.includes("teste"); // ?teste = faltam 10 segundos
+    const alvo = teste ? Date.now() + 10000 : natal.getTime();
+    if (Date.now() >= alvo) return; // já é Natal: tela normal
+
+    const caixa = document.createElement("div");
+    caixa.style.cssText = "display:flex;justify-content:center;gap:8px;margin-bottom:10px";
+    const numeros = ["Dias", "Horas", "Min", "Seg"].map(nome => {
+        const item = document.createElement("div");
+        item.style.cssText = "min-width:62px;padding:10px 4px;border:1px solid rgba(217,179,107,.4);border-radius:12px";
+        item.innerHTML = `<b style="display:block;font-size:28px;color:#f3d99c"></b><small style="font-size:10px">${nome}</small>`;
+        caixa.appendChild(item);
+        return item.firstChild;
+    });
+    openBtn.before(caixa);
+    openBtn.style.display = "none";
+
+    const texto = document.querySelector(".intro-text");
+    const textoOriginal = texto.textContent;
+    texto.textContent = "Sua mensagem será liberada no Natal!";
+
+    let relogio;
+    function atualizar() {
+        const resta = Math.max(0, Math.ceil((alvo - Date.now()) / 1000));
+        [Math.floor(resta / 86400), Math.floor(resta / 3600) % 24,
+         Math.floor(resta / 60) % 60, resta % 60]
+            .forEach((v, i) => numeros[i].textContent = String(v).padStart(2, "0"));
+
+        if (resta === 0) {
+            clearInterval(relogio);
+            caixa.remove();
+            texto.textContent = textoOriginal;
+            openBtn.style.display = "";
+        }
+    }
+    relogio = setInterval(atualizar, 1000);
+    atualizar();
+})();
