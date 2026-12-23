@@ -289,11 +289,21 @@ window.addEventListener("load", () => {
     if (Date.now() >= alvo) return; // já é Natal: tela normal
 
     const caixa = document.createElement("div");
-    caixa.style.cssText = "display:flex;justify-content:center;gap:8px;margin-bottom:10px";
-    const numeros = ["Dias", "Horas", "Min", "Seg"].map(nome => {
+    caixa.style.cssText = "display:flex;justify-content:center;gap:12px;margin:26px 0 10px";
+    const numeros = ["Dias", "Horas", "Min", "Seg"].map((nome, i) => {
+        const cor = ["#ff5c5c", "#4ade80", "#ffd65c", "#6ec8ff"][i]; // vermelho, verde, dourado, azul
         const item = document.createElement("div");
-        item.style.cssText = "min-width:62px;padding:10px 4px;border:1px solid rgba(217,179,107,.4);border-radius:12px";
-        item.innerHTML = `<b style="display:block;font-size:28px;color:#f3d99c"></b><small style="font-size:10px">${nome}</small>`;
+        item.style.cssText = "min-width:62px;padding:10px 4px;border-radius:12px";
+        item.style.border = "2px solid " + cor;
+        item.style.boxShadow = "0 0 12px " + cor + "66";
+        item.innerHTML = `<b style="display:block;font-size:28px;color:${cor};text-shadow:0 0 10px ${cor}88"></b><small style="font-size:10px">${nome}</small>`;
+        // gorro do Papai Noel
+        item.style.position = "relative";
+        const peca = estilo => `<i style="position:absolute;${estilo}"></i>`;
+        item.insertAdjacentHTML("beforeend",
+            peca("left:-2px;top:-20px;width:0;height:0;border-left:8px solid transparent;border-right:18px solid transparent;border-bottom:22px solid #d62f3a;transform:rotate(-20deg)") +
+            peca("left:-6px;top:-22px;width:9px;height:9px;border-radius:50%;background:#fff") +
+            peca("left:-5px;top:-2px;width:32px;height:8px;border-radius:5px;background:#fff;transform:rotate(-20deg)"));
         caixa.appendChild(item);
         return item.firstChild;
     });
@@ -302,7 +312,9 @@ window.addEventListener("load", () => {
 
     const texto = document.querySelector(".intro-text");
     const textoOriginal = texto.textContent;
-    texto.textContent = "Sua mensagem será liberada no Natal!";
+    texto.innerHTML = "O Papai Noel já está a caminho… 🎅<br>Sua surpresa abre em:";
+    const titulo = document.querySelector(".intro h1");
+    titulo.style.textShadow = "0 0 18px rgba(243,217,156,.6)";
 
     let relogio;
     function atualizar() {
