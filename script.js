@@ -253,20 +253,30 @@ window.addEventListener("load", () => {
     document.body.classList.add("loaded");
 });
 
-// CONTADOR DE APARELHOS (cada um conta uma vez)
-function idDoAparelho() {
-    const novo = Date.now().toString(36) + "-" + Math.random().toString(36).slice(2, 12);
-    try {
-        const salvo = localStorage.getItem("natal-id");
-        if (salvo) return salvo;
-        localStorage.setItem("natal-id", novo);
-        return novo;
-    } catch (error) {
-        return ""; // sem armazenamento: só mostra o total
-    }
-}
+// ANIMAÇÕES IGUAIS NO CELULAR E NO PC
+(function () {
+    const css = document.createElement("style");
+    css.textContent = `
+#decorations .x-canto{animation:n-flutua 3s ease-in-out infinite}
+#decorations .x-dir{animation-delay:-1.5s}
+@keyframes n-flutua{50%{translate:0 -8px}}
 
-fetch("/api/visitas?id=" + idDoAparelho(), { cache: "no-store" })
-    .then(r => r.ok ? r.json() : Promise.reject())
-    .then(dados => document.getElementById("visitas").textContent = dados.total)
-    .catch(() => document.getElementById("visitas").textContent = "indisponível");
+/* mantém o movimento mesmo com "reduzir animações" ligado no aparelho */
+.santa-flight,#decorations .x-canto,.santa-flight .t-rena,.santa-flight .t-trenoo,
+.santa-flight .t-perna,.santa-flight .t-brilho,.x .cara,#snow .snowflake{animation-iteration-count:infinite !important}
+.santa-flight{animation-duration:22s !important}
+#decorations .x-canto,.x .cara{animation-duration:3s !important}
+.santa-flight .t-rena,.santa-flight .t-perna{animation-duration:.7s !important}
+.santa-flight .t-trenoo{animation-duration:1.1s !important}
+.santa-flight .t-brilho{animation-duration:.8s !important}
+#snow .snowflake{animation-duration:12s !important}
+
+/* no celular o cartão cobria os enfeites: agora ficam na frente */
+@media (max-width:900px){
+    #decorations{z-index:6}
+    .santa-flight{top:4%}
+    #decorations .x-canto{--s:.3;bottom:70px}
+}
+`;
+    document.head.appendChild(css);
+})();
